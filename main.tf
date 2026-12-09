@@ -186,7 +186,7 @@ resource "aws_ecs_task_definition" "app" {
       logDriver = "awslogs"
       options = {
         "awslogs-group"         = "/ecs/${var.app_name}"
-        "awslogs-region"        = var.aws_region
+        "awslogs-region"        = "eu-north-1"
         "awslogs-stream-prefix" = "ecs"
       }
     }
