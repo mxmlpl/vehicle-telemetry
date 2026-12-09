@@ -16,7 +16,7 @@ provider "aws" {
 # ---------------------------------------------------------------------------
 
 variable "aws_region" {
-  default = "eu-central-1"
+  default = "eu-north-1"
 }
 
 variable "app_name" {
@@ -186,7 +186,7 @@ resource "aws_ecs_task_definition" "app" {
       logDriver = "awslogs"
       options = {
         "awslogs-group"         = "/ecs/${var.app_name}"
-        "awslogs-region"        = "eu-north-1"
+        "awslogs-region"        = var.aws_region
         "awslogs-stream-prefix" = "ecs"
       }
     }
@@ -225,4 +225,5 @@ output "app_url" {
 
 output "ecr_repository_url" {
   value = aws_ecr_repository.app.repository_url
+  
 }
