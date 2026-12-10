@@ -1,5 +1,7 @@
 # Vehicle Telemetry
 
+![CI](https://github.com/mxmlpl/vehicle-telemetry/actions/workflows/ci.yml/badge.svg)
+
 A Spring Boot REST API for ingesting and querying vehicle telemetry events, packaged as a Docker image and deployable to AWS ECS Fargate via Terraform.
 
 ## Tech Stack
@@ -7,7 +9,6 @@ A Spring Boot REST API for ingesting and querying vehicle telemetry events, pack
 - **Kotlin** + **Spring Boot 4.2** (Tomcat, Validation, Actuator)
 - **Docker** — multi-stage build with Eclipse Temurin 21
 - **Terraform** — ECS Fargate + ALB + ECR on AWS
-- **GitHub Container Registry** — `ghcr.io/mxmlpl/vehicle-telemetry`
 
 ## API
 
@@ -81,9 +82,3 @@ Terraform creates:
 - CloudWatch log group (7-day retention)
 
 The app URL is printed as `app_url` after `terraform apply`.
-
-## Docker Image
-
-```bash
-docker pull ghcr.io/mxmlpl/vehicle-telemetry:latest
-```
